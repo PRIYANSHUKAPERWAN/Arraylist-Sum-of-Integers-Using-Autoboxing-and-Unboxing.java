@@ -1,0 +1,38 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class AutoboxingUnboxingSum {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Step 1: Take user input as strings
+        System.out.print("Enter integers separated by space: ");
+        String input = sc.nextLine();
+        sc.close();
+
+        // Step 2: Split input string into parts
+        String[] numbers = input.split(" ");
+
+        // Step 3: Store parsed integers in ArrayList<Integer>
+        ArrayList<Integer> intList = new ArrayList<>();
+
+        for (String numStr : numbers) {
+            // Parsing string to int
+            int value = Integer.parseInt(numStr);
+
+            // Autoboxing: int -> Integer (added to ArrayList)
+            intList.add(value);
+        }
+
+        // Step 4: Calculate sum (Unboxing happens automatically)
+        int sum = 0;
+        for (Integer num : intList) {
+            // Unboxing: Integer -> int
+            sum += num;
+        }
+
+        // Step 5: Display result
+        System.out.println("You entered: " + intList);
+        System.out.println("Sum of integers = " + sum);
+    }
+}
